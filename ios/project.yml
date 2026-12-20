@@ -1,0 +1,26 @@
+name: BandTransit
+options: { bundleIdPrefix: io.github.wachgit, deploymentTarget: { iOS: "17.0" } }
+settings: { SWIFT_VERSION: "5.0", MARKETING_VERSION: "0.1.0", CURRENT_PROJECT_VERSION: "1" }
+targets:
+  BandTransit:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: io.github.wachgit.bandtransit
+      TARGETED_DEVICE_FAMILY: "1"
+      GENERATE_INFOPLIST_FILE: YES
+      INFOPLIST_KEY_CFBundleDisplayName: 乗換メモ
+      INFOPLIST_KEY_UILaunchScreen_Generation: YES
+      INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: 出発駅に最寄り駅を入れるために使います。
+      INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+  BandTransitTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    settings: { GENERATE_INFOPLIST_FILE: YES }
+    dependencies: [{ target: BandTransit }]
+schemes:
+  BandTransit:
+    build: { targets: { BandTransit: all } }
+    test: { targets: [BandTransitTests] }

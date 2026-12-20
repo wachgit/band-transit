@@ -5,6 +5,7 @@ Xiaomi Smart Band 10（国際版 `miwear.watch.o66gl`）で、次に乗る電車
 ## 構成
 
 - `band/` バンドのアプリ（Vela JS）。時刻の計算は `src/common/route.js`、画面は `src/pages/index/index.ux`
+- `ios/` iPhoneアプリ（SwiftUI）。駅を検索 → 電車を選ぶ → 発車・乗換・降車の前に通知。`cd ios && xcodegen` でプロジェクトを作る
 - `tools/` USBでつないだAndroidの画面を読む・押す補助（`tap.py ラベル …`）
 - `secret/`（git管理外）認証キーとバンドのアドレス
 - `band/sign/`（git管理外）署名鍵。なくすと同じアプリとして更新できない
@@ -28,7 +29,8 @@ Gadgetbridgeの「Do not archive activity data」はオンのままにする。�
 
 - インストールと日本語表示は実機で確認済み
 - アプリから通信（fetch）と位置情報は使えない。閉じると止まるので、閉じている間の通知はiPhone側で出す
-- 未確認: 振動、iPhoneにつなぎ直した後もアプリが開けるか、iPhoneから経路を送れるか
+- iPhoneアプリはシミュレータで検索まで確認済み。バンドへ経路を送る部分はまだない
+- 未確認: 実機のiPhoneでの動作と通知、バンドの振動、iPhoneにつなぎ直した後もアプリが開けるか、iPhoneから経路を送れるか
 
 ## 経路データ
 
