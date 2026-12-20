@@ -1,0 +1,90 @@
+<template>
+  <swiper class="pages" vertical="true" loop="false" indicator="false">
+    <div class="page">
+      <text class="clock">{{ clock }}</text>
+      <text class="title" style="color: {{ now.color }}">{{ now.title }}</text>
+      <text class="remain">{{ now.remain }}</text>
+      <text class="time" style="color: {{ now.color }}">{{ now.time }}</text>
+      <text class="place">{{ now.place }}</text>
+      <text class="detail">{{ now.detail }}</text>
+      <text class="detail">{{ now.platform }}</text>
+    </div>
+    <div class="page">
+      <text class="clock">全行程</text>
+      <div class="row" for="{{ list }}">
+        <text class="row-time">{{ $item.time }}</text>
+        <div class="row-body">
+          <text class="row-text">{{ $item.text }}</text>
+          <text class="row-sub">{{ $item.sub }}</text>
+        </div>
+      </div>
+    </div>
+  </swiper>
+</template>
+
+<script>
+import vibrator from '@system.vibrator'
+import brightness from '@system.brightness'
+import { current, rows, sample, hhmm } from '../../common/route.js'
+
+export default {
+  private: {
+    clock: '',
+    now: { title: '', remain: '', time: '', place: '', detail: '', platform: '', color: '#ffffff' },
+    list: []
+  },
+
+  onInit() {
+    this.legs = sample(Date.now())
+    this.list = rows(this.legs)
+    this.step = -1
+    this.tick()
+  },
+
+  onShow() {
+    brightness.setKeepScreenOn({ keepScreenOn: true })
+    this.tick()
+    clearInterval(this.timer)
+    this.timer = setInterval(() => this.tick(), 1000)
+  },
+
+  onHide() {
+    clearInterval(this.timer)
+  },
+
+  onDestroy() {
+    clearInterval(this.timer)
+  },
+
+  tick() {
+    const t = Date.now()
+    const v = current(this.legs, t)
+    if (this.step !== -1 && v.step !== this.step) {
+      vibrator.vibrate({ mode: 'long' })
+    }
+    // 変わったときだけ描き直す
+    if (v.step !== this.step || v.remain !== this.now.remain) {
+      this.now = v
+    }
+    this.step = v.step
+    const c = hhmm(t)
+    if (c !== this.clock) this.clock = c
+  }
+}
+</script>
+
+<style>
+.pages { width: 212px; height: 520px; background-color: #000000; }
+.page { width: 212px; height: 520px; flex-direction: column; align-items: center; padding-top: 48px; background-color: #000000; }
+.clock { font-size: 24px; color: #9a9a9a; margin-bottom: 28px; }
+.title { font-size: 28px; }
+.remain { font-size: 46px; font-weight: bold; color: #ffffff; margin-top: 8px; }
+.time { font-size: 38px; margin-top: 18px; }
+.place { width: 196px; font-size: 34px; color: #ffffff; text-align: center; lines: 2; text-overflow: ellipsis; margin-top: 18px; }
+.detail { width: 196px; font-size: 26px; color: #c8c8c8; text-align: center; lines: 1; text-overflow: ellipsis; margin-top: 8px; }
+.row { width: 196px; margin-bottom: 16px; }
+.row-time { width: 72px; font-size: 24px; color: #4cc2ff; }
+.row-body { width: 124px; flex-direction: column; }
+.row-text { width: 124px; font-size: 26px; color: #ffffff; lines: 1; text-overflow: ellipsis; }
+.row-sub { width: 124px; font-size: 20px; color: #9a9a9a; lines: 1; text-overflow: ellipsis; }
+</style>
