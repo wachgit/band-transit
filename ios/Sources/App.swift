@@ -63,6 +63,9 @@ struct HomeView: View {
                     }
                 }
                 Section {
+                    Button("試しの通知を10秒後に出す") {
+                        Task { message = await store.testNotice() ? "今すぐiPhoneの画面をロックしてください。" : "設定アプリで「乗換メモ」の通知をオンにしてください。" }
+                    }
                     Link("時刻データの出典：Transitous", destination: URL(string: "https://transitous.org/sources/")!).font(.footnote)
                 }
             }

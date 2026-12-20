@@ -36,6 +36,18 @@ final class Store: ObservableObject {
         return true
     }
 
+    /// バンドに届くかを確かめる。画面をロックする時間をとって10秒後に出す。
+    func testNotice() async -> Bool {
+        let c = UNUserNotificationCenter.current()
+        guard (try? await c.requestAuthorization(options: [.alert, .sound])) == true else { return false }
+        let b = UNMutableNotificationContent()
+        b.title = "次の品川で乗換"
+        b.body = "18:22発 東海道線 熱海（試しの通知）"
+        b.sound = .default
+        try? await c.add(UNNotificationRequest(identifier: "test", content: b, trigger: UNTimeIntervalNotificationTrigger(timeInterval: 10, repeats: false)))
+        return true
+    }
+
     func cancel() {
         current = nil
         UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
